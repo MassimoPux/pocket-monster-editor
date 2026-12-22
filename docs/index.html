@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pocket monster editor</title>
+    <meta name="claude:search" content="A map painter and game maker for a monster-collecting RPG. You paint tile maps with a sprite library, import your own pixel art with size checks on a 16 by 16 grid, set which tiles are walls, and press Play to walk around. Bright yellow toolbar, pixel art town, works with mouse or touch. Similar to RPG Maker or Tiled." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="manifest" href="./app.webmanifest" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <meta name="apple-mobile-web-app-title" content="Monster editor" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#ffcf33" />
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Pixelify+Sans:wght@600&display=swap" />
+    <script type="module" crossorigin src="./app.js"></script>
+    <link rel="stylesheet" crossorigin href="./index.css">
+  </head>
+  <body>
+    <div id="root"><p class="boot">Opening the editor…</p></div>
+    <script>
+      // Written for very old browsers on purpose: if the editor can't start, this says why.
+      (function () {
+        var why = '';
+        function show() {
+          var p = document.querySelector('#root > .boot');
+          if (!p) return;
+          var v = /OS (\d+[_\d]*)/.exec(navigator.userAgent);
+          p.style.whiteSpace = 'pre-wrap';
+          p.textContent = "The editor couldn't start on this device.\n\nPlease send this to Claude:\n" + (why || 'No answer after 15 seconds') + '\n' + (v ? 'iOS ' + v[1].replace(/_/g, '.') : navigator.userAgent);
+        }
+        window.addEventListener('error', function (e) {
+          var t = e.target;
+          if (t && t.tagName === 'LINK') return;
+          why = why || (e.message ? e.message + ' (' + String(e.filename).split('/').pop() + ':' + e.lineno + ')' : 'A file did not load: ' + String((t && t.src) || '').split('/').pop().split('?')[0]);
+          show();
+        }, true);
+        window.addEventListener('unhandledrejection', function (e) {
+          why = why || String((e.reason && e.reason.message) || e.reason);
+          show();
+        });
+        setTimeout(show, 15000);
+      })();
+    </script>
+  </body>
+</html>
